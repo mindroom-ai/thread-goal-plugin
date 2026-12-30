@@ -25,9 +25,13 @@ Injected line:  Thread goal: Ship v2 auth migration with zero downtime and passi
 
 ## Quick start
 
+If you do not have a `config.yaml` yet, run `mindroom config init` first.
+
 ```bash
 mindroom plugins install thread-goal-plugin
 ```
+
+Merge this fragment into your `config.yaml`, adding the path to any existing `plugins` list:
 
 ```yaml
 plugins:
@@ -35,10 +39,13 @@ plugins:
 
 agents:
   dev:
+    display_name: Dev
     tools: [thread_goal]
 ```
 
-No plugin `settings:` are needed. Add `thread_goal` to `agents.<name>.tools` for any agent that should set, read, or clear goals; the enrichment hook injects an active goal on every thread turn automatically.
+The `dev` entry is for a new agent; for an existing agent, keep its `display_name` and append `thread_goal` to its `tools` list.
+No plugin `settings:` are needed.
+The enrichment hook injects an active goal on every thread turn automatically.
 
 Update later with `mindroom plugins update thread-goal-plugin`.
 Needs a MindRoom version supporting plugin API 1.40 or later.
